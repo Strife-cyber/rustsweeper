@@ -1,5 +1,5 @@
 {
-  "quarantine": "C:/Users/dunam/RustroverProjects/rustsweep/quarantine",
+  "quarantine": "D:/quarantine",
   "categories": {
     "Documents": [".txt", ".pdf", ".docx", ".xls"],
     "Images": [".png", ".jpg", ".jpeg", ".gif"],
