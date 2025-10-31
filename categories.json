@@ -1,0 +1,11 @@
+{
+  "quarantine": "C:/Users/dunam/RustroverProjects/rustsweep/quarantine",
+  "categories": {
+    "Documents": [".txt", ".pdf", ".docx", ".xls"],
+    "Images": [".png", ".jpg", ".jpeg", ".gif"],
+    "Videos": [".mp4", ".mkv", ".avi"],
+    "Audio": [".mp3", ".wav", ".flac"],
+    "Archives": [".zip", ".tar", ".gz", ".rar"],
+    "Code": [".rs", ".js", ".ts", ".py", ".cpp", ".c", ".dart"]
+  }
+}
