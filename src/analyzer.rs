@@ -24,7 +24,7 @@ pub struct AnalysisResult {
 }
 
 /// Determines file category dynamically from config.
-fn categorize_file(path: &str, config: &Config) -> String {
+pub(crate) fn categorize_file(path: &str, config: &Config) -> String {
     let lower = path.to_lowercase();
 
     for (category, extensions) in &config.categories {
