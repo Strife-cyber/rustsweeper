@@ -2,6 +2,7 @@ mod config;
 mod cleaner;
 mod scanner;
 mod analyzer;
+mod ui;
 
 use std::path::PathBuf;
 use clap::{Parser, Subcommand};
@@ -41,6 +42,9 @@ enum Commands {
         #[arg(long)]
         quarantine: bool,
     },
+
+    /// Launch interactive UI
+    Ui,
 }
 
 fn main() {
@@ -55,7 +59,7 @@ fn main() {
     match cli.command {
         Commands::Analyze => {
             let result = analyzer::analyze_files(&entries, &cfg);
-            println!("📊 Analysis Summary");
+            println!("Analysis Summary");
             println!("Total files: {}", result.total_files);
             println!("Total size: {:.2} MB", result.total_size as f64 / 1_048_576.0);
             println!("By category:");
@@ -79,6 +83,14 @@ fn main() {
             };
 
             cleaner::clean_files(&filtered_entries, dry_run, quarantine, &cfg);
+        }
+
+        Commands::Ui => {
+            let mut app = ui::App::new(cli.path, cfg);
+            if let Err(e) = ui::run_ui(&mut app) {
+                eprintln!("Erreur lors de l'exécution de l'UI: {}", e);
+                std::process::exit(1);
+            }
         }
     }
 }

@@ -10,6 +10,8 @@ rayon = "1.11.0"            # For multithreaded scanning
 serde = { version = "1.0.228", features = ["derive"] }    # For JSON output
 serde_json = "1.0.145"
 clap = { version = "4.5.51", features = ["derive", "color"] }
+ratatui = "0.28"            # Terminal UI framework
+crossterm = "0.28"          # Cross-platform terminal manipulation
 
 [dev-dependencies]
 tempfile = "3.23.0"               # For temporary files and directories

@@ -9,22 +9,22 @@ use crate::scanner::FileEntry;
 /// Holds summary info for a given category:
 /// - total size in bytes
 /// - number of files in that category
-#[derive(Debug, Default, Serialize)]
+#[derive(Debug, Default, Serialize, Clone)]
 pub struct CategoryStats {
     pub total_size: u64,
     pub file_count: usize,
 }
 
 /// The overall analysis summary.
-#[derive(Debug, Serialize)]
+#[derive(Debug, Serialize, Clone)]
 pub struct AnalysisResult {
     pub total_size: u64,
     pub total_files: usize,
     pub by_category: HashMap<String, CategoryStats>
 }
 
-/// Determines file category dynamically from config.
-pub(crate) fn categorize_file(path: &str, config: &Config) -> String {
+/// Détermine la catégorie d'un fichier depuis la configuration
+pub fn categorize_file(path: &str, config: &Config) -> String {
     let lower = path.to_lowercase();
 
     for (category, extensions) in &config.categories {
